@@ -25,16 +25,23 @@ MAX_WORDS = 25
 MAX_CHARS = 180
 
 
-def main():
-    words = LABEL.split()
+def validate(label):
+    """Check the label against the gate before it is written."""
+    words = label.split()
     assert 1 <= len(words) <= MAX_WORDS, f"word count {len(words)}"
-    assert 1 <= len(LABEL) <= MAX_CHARS, f"char count {len(LABEL)}"
-    assert "\n" not in LABEL, "must be a single line"
+    assert 1 <= len(label) <= MAX_CHARS, f"char count {len(label)}"
+    assert "\n" not in label, "must be a single line"
+    return len(words), len(label)
+
+
+def main():
+    words, chars = validate(LABEL)
     out_dir = "/output"
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
         f.write(LABEL)
     print(LABEL)
+    print(f"({words} words, {chars} characters)")
 
 
 if __name__ == "__main__":
