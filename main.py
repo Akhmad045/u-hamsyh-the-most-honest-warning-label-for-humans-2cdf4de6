@@ -1,17 +1,24 @@
 #!/usr/bin/env python3
-"""The Most Honest Warning Label for Humans — make.fun entry.
+"""The Most Honest Warning Label for Humans — make.fun entry (re-entry).
 
 Writes one warning label for the box of a human being to
 /output/entry.txt: a single line of plain text, at most 25 words.
+
+Re-entry: the first entry ("Pretend It Was a Stretch") scored 0.6373 in
+round 1 (rank 105/1,667). This line keeps the same premise-plus-turn
+shape but with a broader, more instantly recognised truth — the
+"just quickly check one thing" that swallows three quarters of an
+hour — and a more specific, quotable twist: videos of strangers
+organising drawers.
 """
 
 import os
 
 LABEL = (
     # Kept short on purpose: an exact tie on Judge win rate goes to the
-    # smaller text (fewer bytes), so the label says everything in 106 bytes.
-    "WARNING: May wave back at someone who was waving at the person "
-    "behind them, then pretend it was a stretch."
+    # smaller text (fewer bytes), so the label says everything in 125 bytes.
+    "WARNING: May say \"let me just quickly check one thing\" and lose "
+    "forty-five minutes to videos of strangers organising drawers."
 )
 
 MAX_WORDS = 25
